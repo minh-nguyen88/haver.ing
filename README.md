@@ -32,4 +32,4 @@ npm run dev
 npm run build
 ```
 
-The `dist/` folder is the site. Upload it to static hosting and point haver.ing at that host.
+The built site is pushed to the `gh-pages` branch, and GitHub Pages serves it at haver.ing.
