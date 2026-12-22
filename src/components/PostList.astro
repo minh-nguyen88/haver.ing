@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Meta from './Meta.astro';
+import { readingMinutes } from '../lib/posts';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  featured?: boolean;
+}
+
+const { posts, featured = false } = Astro.props;
+---
+
+<ol class="index">
+  {
+    posts.map((post, i) => (
+      <li class:list={{ latest: featured && i === 0 }}>
+        <span class="num" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <div class="index-body">
+          <h2 class="title">
+            <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+            {post.data.draft && <span class="draft">Draft</span>}
+          </h2>
+          <p class="dek">{post.data.description}</p>
+          <Meta
+            date={post.data.date}
+            minutes={readingMinutes(post.body, post.data.description)}
+            tags={post.data.tags}
+          />
+        </div>
+      </li>
+    ))
+  }
+</ol>

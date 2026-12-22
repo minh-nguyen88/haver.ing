@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { publishedPosts, tagSlug } from '../../lib/posts';
+
+const posts = publishedPosts(await getCollection('posts'));
+const counts = new Map<string, { name: string; count: number }>();
+
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    const slug = tagSlug(tag);
+    const existing = counts.get(slug);
+    if (existing) existing.count += 1;
+    else counts.set(slug, { name: tag, count: 1 });
+  }
+}
+
+const tags = [...counts.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name));
+---
+
+<Base title="Tags" description="Notes on haver.ing, grouped by tag.">
+  <header class="entry-head">
+    <p class="label">Index</p>
+    <h1>Tags</h1>
+  </header>
+  {
+    tags.length === 0 ? (
+      <p class="empty">No tags yet.</p>
+    ) : (
+      <ul class="tag-index">
+        {tags.map(([slug, tag]) => (
+          <li>
+            <a href={`/tags/${slug}/`}>{tag.name}</a>
+            <span class="count">{tag.count}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

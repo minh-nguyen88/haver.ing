@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  ogType?: 'website' | 'article';
+  published?: Date;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description,
+  home = false,
+  ogType = 'website',
+  published,
+  jsonLd,
+} = Astro.props;
+
+const pageTitle = home ? title : `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline>
+      html { background: #f3f3ef; color: #161616; }
+      html[data-theme="dark"] { background: #131311; color: #f3f1ea; }
+    </style>
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f3f3ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Syne:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    {json && <script type="application/ld+json" is:inline set:html={json} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <Header home={home} />
+      <main id="main">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('[data-theme-toggle]');
+        function labelFor(theme) {
+          return theme === 'dark' ? 'Switch to day theme' : 'Switch to night theme';
+        }
+        function sync() {
+          var theme = document.documentElement.getAttribute('data-theme') || 'light';
+          if (btn) btn.setAttribute('aria-label', labelFor(theme));
+        }
+        sync();
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('theme', next);
+            } catch (e) {}
+            sync();
+          });
+        }
+        window.addEventListener('storage', function (e) {
+          if (e.key === 'theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+            document.documentElement.setAttribute('data-theme', e.newValue);
+            sync();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

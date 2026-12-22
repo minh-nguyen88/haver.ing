@@ -1,0 +1,38 @@
+---
+import { site } from '../lib/site';
+
+interface Props {
+  home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<header class:list={['mast', { home }]}>
+  <div class="brand">
+    {
+      home ? (
+        <h1 class="mark">
+          <a href="/">
+            haver<span class="dot">.</span>ing
+          </a>
+        </h1>
+      ) : (
+        <a class="mark" href="/">
+          haver<span class="dot">.</span>ing
+        </a>
+      )
+    }
+    {home && <p class="stance">{site.stance}</p>}
+  </div>
+  <nav aria-label="Primary">
+    <a href="/" aria-current={path === '/' ? 'page' : undefined}>Index</a>
+    <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+    <a href="/rss.xml">RSS</a>
+    <button type="button" data-theme-toggle aria-label="Switch to night theme">
+      <span class="when-light">Night</span>
+      <span class="when-dark">Day</span>
+    </button>
+  </nav>
+</header>

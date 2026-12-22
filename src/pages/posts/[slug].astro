@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Meta from '../../components/Meta.astro';
+import { publishedPosts, readingMinutes } from '../../lib/posts';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = publishedPosts(await getCollection('posts'));
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newer: posts[index - 1] ?? null,
+      older: posts[index + 1] ?? null,
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body, post.data.description);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  author: { '@type': 'Person', name: site.author },
+  mainEntityOfPage: new URL(`/posts/${post.id}/`, site.url).toString(),
+  keywords: post.data.tags.join(', '),
+};
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  published={post.data.date}
+  jsonLd={jsonLd}
+>
+  <article>
+    {
+      post.data.draft && (
+        <p class="draft-banner">Draft. This page is left out of the production build.</p>
+      )
+    }
+    <header class="entry-head">
+      <Meta date={post.data.date} minutes={minutes} tags={post.data.tags} />
+      <h1>{post.data.title}</h1>
+      <p class="dek">{post.data.description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  {
+    (newer || older) && (
+      <nav class="pager" aria-label="Adjacent notes">
+        {newer && (
+          <a class="newer" href={`/posts/${newer.id}/`}>
+            <span class="dir">Newer</span>
+            <span class="name">{newer.data.title}</span>
+          </a>
+        )}
+        {older && (
+          <a class="older" href={`/posts/${older.id}/`}>
+            <span class="dir">Older</span>
+            <span class="name">{older.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )
+  }
+</Base>

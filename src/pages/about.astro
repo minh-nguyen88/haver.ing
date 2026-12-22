@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+---
+
+<Base title="About" description="haver.ing is Minh’s notebook.">
+  <article>
+    <header class="entry-head">
+      <p class="label">About</p>
+      <h1>A notebook by Minh</h1>
+    </header>
+    <div class="prose">
+      <p>
+        haver.ing is my notebook. The name is a verb with a period driven through it. Having, still in
+        progress.
+      </p>
+      <p>
+        A page lands here when it is finished enough to keep. A decision and the reason beside it. A
+        method that worked more than once. A correction, when I had it wrong. The index is the calendar,
+        newest first.
+      </p>
+      <p>
+        The <a href="/rss.xml">feed</a> carries new pages, if you would rather not check. Notes are also
+        grouped by <a href="/tags/">tag</a>.
+      </p>
+      <h2>Colophon</h2>
+      <p>
+        Set in Syne, Newsreader, and IBM Plex Mono. Built with Astro. Each note is a Markdown file,
+        rendered to a plain page. {site.name} is the whole address.
+      </p>
+    </div>
+  </article>
+</Base>

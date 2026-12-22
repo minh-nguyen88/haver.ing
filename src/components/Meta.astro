@@ -1,0 +1,25 @@
+---
+import { formatDate, tagSlug } from '../lib/posts';
+
+interface Props {
+  date: Date;
+  minutes: number;
+  tags: string[];
+}
+
+const { date, minutes, tags } = Astro.props;
+---
+
+<ul class="meta">
+  <li>
+    <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+  </li>
+  <li>{minutes} min read</li>
+  {
+    tags.map((tag) => (
+      <li>
+        <a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+      </li>
+    ))
+  }
+</ul>
