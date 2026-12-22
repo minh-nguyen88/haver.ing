@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+      html { background: #f3f3ef; color: #161616; }
+      html[data-theme="dark"] { background: #131311; color: #f3f1ea; }
+    </style><script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script><title>The site is open — haver.ing</title><meta name="description" content="What haver.ing is for, and the only rule it has."><meta name="author" content="Minh"><meta name="generator" content="Astro v7.4.1"><link rel="canonical" href="https://haver.ing/posts/the-site-is-open/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="haver.ing" href="/rss.xml"><meta property="og:title" content="The site is open — haver.ing"><meta property="og:description" content="What haver.ing is for, and the only rule it has."><meta property="og:type" content="article"><meta property="og:url" content="https://haver.ing/posts/the-site-is-open/"><meta property="og:site_name" content="haver.ing"><meta property="article:published_time" content="2026-12-02T16:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#f3f3ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Syne:wght@700&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The site is open","description":"What haver.ing is for, and the only rule it has.","datePublished":"2026-12-02T16:00:00.000Z","author":{"@type":"Person","name":"Minh"},"mainEntityOfPage":"https://haver.ing/posts/the-site-is-open/","keywords":"notebook"}</script><link rel="stylesheet" href="/_astro/Base.B2mGBpZ8.css"><script type="module" src="/_astro/page.tougUCvb.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="mast"><div class="brand"><a class="mark" href="/">haver<span class="dot">.</span>ing</a></div><nav aria-label="Primary"><a href="/">Index</a><a href="/about/">About</a><a href="/rss.xml">RSS</a><button type="button" data-theme-toggle aria-label="Switch to night theme"><span class="when-light">Night</span><span class="when-dark">Day</span></button></nav></header><main id="main"><article><header class="entry-head"><ul class="meta"><li><time datetime="2026-12-02">2 December 2026</time></li><li>1 min read</li><li><a href="/tags/notebook/">notebook</a></li></ul><h1>The site is open</h1><p class="dek">What haver.ing is for, and the only rule it has.</p></header><div class="prose"><p>haver.ing is a notebook. The name is a verb with a period in the middle: having, still going.</p>
+<p>I wanted one place on the internet that is only writing. A page, a date, and the next page when there is something worth keeping. No comments to tend, and no number sitting next to a sentence.</p>
+<p>The rule is small. If a note is here, it is finished enough to read without me standing next to it. When I change my mind, that becomes a new page with a new date. The old page stays. It was what I thought at the time, and the distance between the two pages is the part worth keeping.</p>
+<p>There is an index and a feed. That is the machinery. Everything else on this site will be the notes.</p>
+</div></article><nav class="pager" aria-label="Adjacent notes"><a class="older" href="/posts/a-public-notebook/"><span class="dir">Older</span><span class="name">A public notebook</span></a></nav></main><footer class="colophon"><p>haver.ing · Minh’s notebook</p><p><a href="/rss.xml">RSS</a><span aria-hidden="true"> · </span><a href="/tags/">Tags</a><span aria-hidden="true"> · </span><a href="/about/">About</a></p></footer></div><script>
+      (function () {
+        var btn = document.querySelector('[data-theme-toggle]');
+        function labelFor(theme) {
+          return theme === 'dark' ? 'Switch to day theme' : 'Switch to night theme';
+        }
+        function sync() {
+          var theme = document.documentElement.getAttribute('data-theme') || 'light';
+          if (btn) btn.setAttribute('aria-label', labelFor(theme));
+        }
+        sync();
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('theme', next);
+            } catch (e) {}
+            sync();
+          });
+        }
+        window.addEventListener('storage', function (e) {
+          if (e.key === 'theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+            document.documentElement.setAttribute('data-theme', e.newValue);
+            sync();
+          }
+        });
+      })();
+    </script></body></html>

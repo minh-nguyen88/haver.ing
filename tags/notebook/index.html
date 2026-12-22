@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+      html { background: #f3f3ef; color: #161616; }
+      html[data-theme="dark"] { background: #131311; color: #f3f1ea; }
+    </style><script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script><title>notebook — haver.ing</title><meta name="description" content="Notes tagged notebook."><meta name="author" content="Minh"><meta name="generator" content="Astro v7.4.1"><link rel="canonical" href="https://haver.ing/tags/notebook/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="haver.ing" href="/rss.xml"><meta property="og:title" content="notebook — haver.ing"><meta property="og:description" content="Notes tagged notebook."><meta property="og:type" content="website"><meta property="og:url" content="https://haver.ing/tags/notebook/"><meta property="og:site_name" content="haver.ing"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#f3f3ef" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Syne:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/Base.B2mGBpZ8.css"><script type="module" src="/_astro/page.tougUCvb.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="mast"><div class="brand"><a class="mark" href="/">haver<span class="dot">.</span>ing</a></div><nav aria-label="Primary"><a href="/">Index</a><a href="/about/">About</a><a href="/rss.xml">RSS</a><button type="button" data-theme-toggle aria-label="Switch to night theme"><span class="when-light">Night</span><span class="when-dark">Day</span></button></nav></header><main id="main"><header class="entry-head"><p class="label">Tag</p><h1>notebook</h1></header><ol class="index"><li><span class="num" aria-hidden="true">01</span><div class="index-body"><h2 class="title"><a href="/posts/the-site-is-open/">The site is open</a></h2><p class="dek">What haver.ing is for, and the only rule it has.</p><ul class="meta"><li><time datetime="2026-12-02">2 December 2026</time></li><li>1 min read</li><li><a href="/tags/notebook/">notebook</a></li></ul></div></li><li><span class="num" aria-hidden="true">02</span><div class="index-body"><h2 class="title"><a href="/posts/a-public-notebook/">A public notebook</a></h2><p class="dek">Private notes stay unfinished. A public page has to reach a last sentence.</p><ul class="meta"><li><time datetime="2026-12-02">2 December 2026</time></li><li>1 min read</li><li><a href="/tags/notebook/">notebook</a></li></ul></div></li><li><span class="num" aria-hidden="true">03</span><div class="index-body"><h2 class="title"><a href="/posts/what-belongs-here/">What belongs here</a></h2><p class="dek">Decisions, methods, and corrections. Moods and other people’s private lives stay offline.</p><ul class="meta"><li><time datetime="2026-12-02">2 December 2026</time></li><li>1 min read</li><li><a href="/tags/notebook/">notebook</a></li></ul></div></li></ol></main><footer class="colophon"><p>haver.ing · Minh’s notebook</p><p><a href="/rss.xml">RSS</a><span aria-hidden="true"> · </span><a href="/tags/">Tags</a><span aria-hidden="true"> · </span><a href="/about/">About</a></p></footer></div><script>
+      (function () {
+        var btn = document.querySelector('[data-theme-toggle]');
+        function labelFor(theme) {
+          return theme === 'dark' ? 'Switch to day theme' : 'Switch to night theme';
+        }
+        function sync() {
+          var theme = document.documentElement.getAttribute('data-theme') || 'light';
+          if (btn) btn.setAttribute('aria-label', labelFor(theme));
+        }
+        sync();
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('theme', next);
+            } catch (e) {}
+            sync();
+          });
+        }
+        window.addEventListener('storage', function (e) {
+          if (e.key === 'theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+            document.documentElement.setAttribute('data-theme', e.newValue);
+            sync();
+          }
+        });
+      })();
+    </script></body></html>
